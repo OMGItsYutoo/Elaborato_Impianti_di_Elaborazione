@@ -1,8 +1,4 @@
 Foglio,Variabile,N_Validi,N_NaN,N_Unici,Rapporto_Pct,Pct_Ripetuti_Consec,Solo_Interi,Passo_Min,Valori_Se_Pochi,Classificazione
-EXP1,observation,9001,0,4610,51.22,0,1,1,"-",Continua
-EXP1,nmail,9001,0,105,1.17,1.76,1,1,"-",Discreta
-EXP1,byte rec,9001,0,8985,99.82,0,1,1,"-",Continua
-EXP1,byte sent,9001,0,8981,99.78,0,1,1,"-",Continua
 EXP1_1,observation,3122,0,3122,100,0,1,1,"-",Continua
 EXP1_1,nmail,3122,0,75,2.4,1.79,1,1,"-",Discreta
 EXP1_1,byte rec,3122,0,3122,100,0,1,1,"-",Continua
@@ -24,11 +20,11 @@ EXP2,nmail,4667,0,213,4.56,0.99,1,1,"-",Discreta
 EXP2,byte rec,4667,0,4667,100,0,1,1,"-",Continua
 EXP2,byte sent,4667,0,4659,99.83,0,1,1,"-",Continua
 os1,TIME,4907,0,4907,100,0,1,120,"-",Continua
-os1,LIN1_VmSize,4907,0,34,0.69,99.02,1,4,"-",Discreta
-os1,LIN1_VmData,4907,0,34,0.69,99.02,1,4,"-",Discreta
-os1,LIN1_RSS,4907,0,110,2.24,97.59,1,4,"-",Discreta
-os1,LIN1_byte_letti_I_O,4907,0,4905,99.96,0.04,1,1,"-",Continua
-os1,LIN1_byte_letti_I_O1,4907,0,4902,99.9,0.02,1,1,"-",Continua
+os1,LIN2_VmSize,4907,0,34,0.69,99.02,1,4,"-",Discreta
+os1,LIN2_VmData,4907,0,34,0.69,99.02,1,4,"-",Discreta
+os1,LIN2_RSS,4907,0,110,2.24,97.59,1,4,"-",Discreta
+os1,LIN2_byte_letti__sec,4907,0,4905,99.96,0.04,1,1,"-",Continua
+os1,LIN2_byte_scritti__sec,4907,0,4902,99.9,0.02,1,1,"-",Continua
 os2,TIME,4511,0,4511,100,0,1,120,"-",Continua
 os2,LIN2_VmSize,4511,0,6,0.13,99.67,1,4,"[724876, 735196, 735284, 735288, 736308, 736312]",Discreta
 os2,LIN2_VmData,4511,0,6,0.13,99.67,1,4,"[656500, 666820, 666908, 666912, 667932, 667936]",Discreta
