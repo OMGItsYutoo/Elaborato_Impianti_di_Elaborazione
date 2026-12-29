@@ -5,7 +5,7 @@
 clear; clc; close all;
 
 %% 1. Parametri configurabili
-fileExcel         = 'HomeWork_Regression.xls';
+fileExcel         = 'HomeWork_Regression.xlsx';
 salvaCSV          = true;       % Esporta il riepilogo in valutazione_continuita.csv
 
 % Opzioni grafici e salvataggio
@@ -131,21 +131,21 @@ for f = 1:numel(fogli)
         if nUnici <= 1
             classe = "Costante";
         elseif nUnici <= sogliaPochiValori
-            classe = "Discreta (pochi valori)";
+            classe = "Discreta";
         elseif nUnici <= sogliaGradini || rapportoPct < sogliaRapportoPct
             if soloInteri
-                classe = "Discreta / a gradini";
-            else
-                classe = "Quasi-discreta / ripetuta (verificare)";
+                classe = "Discreta";
+            %else
+            %    classe = "Quasi-discreta/ripetuta (verificare)";
             end
-        elseif soloInteri
-            classe = "Quasi-continua (interi, alta card.)";
+        %elseif soloInteri
+        %    classe = "Quasi-continua (interi, alta card.)";
         else
             classe = "Continua";
         end
 
         isCritica = (classe ~= "Continua" && ...
-                     classe ~= "Quasi-continua (interi, alta card.)");
+                     classe ~= "Continua");
 
         righe{end+1} = table( ... %#ok<SAGROW>
             string(nomeFoglio), string(nomeCol), nValid, nNaN, nUnici, ...
@@ -156,7 +156,7 @@ for f = 1:numel(fogli)
         % Accoda TUTTE le variabili numeriche al grafico del foglio
         serieTutte{end+1}     = xValid; %#ok<SAGROW>
         titoliTutte{end+1}    = {nomeCol, ... %#ok<SAGROW>
-            sprintf('Unici: %d / %d (%.1f%%) - %s', nUnici, nValid, rapportoPct, char(classe))};
+            sprintf('Unici: %d/%d (%.1f%%) - %s', nUnici, nValid, rapportoPct, char(classe))};
         isCriticaSerie(end+1) = isCritica; %#ok<SAGROW>
 
         % Salvataggio opzionale del grafico singolo (in background, senza aprire finestre)
@@ -170,7 +170,7 @@ for f = 1:numel(fogli)
             plot(xValid, '.-', 'MarkerSize', 7, 'Color', colore);
             grid on;
             title({sprintf('Foglio: %s  |  %s', nomeFoglio, nomeCol), ...
-                sprintf('Unici: %d / %d (%.1f%%) - %s', nUnici, nValid, rapportoPct, char(classe))}, ...
+                sprintf('Unici: %d/%d (%.1f%%) - %s', nUnici, nValid, rapportoPct, char(classe))}, ...
                 'Interpreter', 'none');
             xlabel('Indice campione valido');
             ylabel('Valore');
