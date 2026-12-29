@@ -1,13 +1,15 @@
 %% Analisi di Regressione Lineare (OLS) e Diagnostica
 % Ogni foglio del file Excel è trattato come un unico esperimento già separato.
 % Stima y = b0 + b1*x con fitlm (+ IC 95% e R^2) e salva la figura diagnostica 2x2:
-% scatter + retta OLS, residui in ordine di raccolta, residui vs stimati, Q-Q plot.
+% scatter + retta OLS, residui in ordine di raccolta, residui vs stimati,
+% Q-Q plot con bande di confidenza puntuali al livello (1 - livelloAlpha).
 
 clear; clc; close all;
 
 %% 1. Parametri configurabili
 fileExcel        = 'HomeWork_Regression.xlsx';  % Aggiorna nome o estensione (.xlsx) se serve
-livelloAlpha     = 0.05;         % 0.05 -> IC al 95%
+livelloAlpha     = 0.05;         % 0.05 -> IC al 95% (usato sia per OLS sia per bande Q-Q)
+mostraBandeQQ    = true;         % Aggiunge le bande di confidenza puntuali al Q-Q plot
 salvaCSV         = true;         % Esporta risultati_regressione_ols.csv
 
 % Opzioni grafici e salvataggio
@@ -161,7 +163,7 @@ for f = 1:numel(fogli)
             if all(isfinite(yGridCI(:)))
                 fill([xGrid; flipud(xGrid)], [yGridCI(:,1); flipud(yGridCI(:,2))], ...
                     coloreRetta, 'FaceAlpha', 0.15, 'EdgeColor', 'none', ...
-                    'DisplayName', sprintf('IC %d%%', round(100*(1-livelloAlpha))));
+                    'DisplayName', sprintf('IC %d%%', round(100*(1 - livelloAlpha))));
             end
             plot(xGrid, yGrid, '-', 'Color', coloreRetta, 'LineWidth', 1.8, ...
                 'DisplayName', 'Retta OLS');
@@ -194,12 +196,60 @@ for f = 1:numel(fogli)
             ylabel('Residuo');
             title('Residui vs valori stimati (linearità/omosched.)');
 
-            % (4) Q-Q plot dei residui
+            % (4) Q-Q plot dei residui + bande di confidenza puntuali
             nexttile;
             if std(residui) > 0 && numel(residui) >= 3
-                qqplot(residui);
+                hQQ = qqplot(residui);
+                titoloQQ = 'Q-Q plot dei residui';
+
+                if mostraBandeQQ
+                    [zOrd, idxOrd] = sort(hQQ(1).XData(:));
+                    yOrd = hQQ(1).YData(:);
+                    yOrd = yOrd(idxOrd);
+                    maskFin = isfinite(zOrd) & isfinite(yOrd);
+                    zOrd = zOrd(maskFin);
+                    yOrd = yOrd(maskFin);
+                    nRes = numel(yOrd);
+
+                    % Retta robusta passante per Q1 e Q3 (stessa convenzione di qqplot)
+                    qY = prctile(yOrd, [25 75]);
+                    qZ = norminv([0.25 0.75]);
+                    sHat = (qY(2) - qY(1))/(qZ(2) - qZ(1));
+
+                    if nRes >= 3 && isfinite(sHat) && sHat > 0
+                        aHat = qY(1) - sHat*qZ(1);
+                        yRef = aHat + sHat*zOrd;
+
+                        % Errore standard asintotico delle statistiche d'ordine normali
+                        pOrd = min(max(normcdf(zOrd), eps), 1 - eps);
+                        pdfOrd = normpdf(zOrd);
+                        zCrit = norminv(1 - livelloAlpha/2);
+                        seOrd = (sHat./pdfOrd).*sqrt(pOrd.*(1 - pOrd)/nRes);
+                        yLow = yRef - zCrit*seOrd;
+                        yHigh = yRef + zCrit*seOrd;
+
+                        if all(isfinite(yLow)) && all(isfinite(yHigh))
+                            hold on;
+                            hBand = fill([zOrd; flipud(zOrd)], [yLow; flipud(yHigh)], ...
+                                coloreRetta, 'FaceAlpha', 0.15, 'EdgeColor', 'none');
+                            uistack(hBand, 'bottom');
+                            hold off;
+
+                            nFuori = sum(yOrd < yLow | yOrd > yHigh);
+                            pctIC = round(100*(1 - livelloAlpha));
+                            titoloQQ = sprintf('Q-Q plot residui | IC %d%%', ...
+                                pctIC, nFuori, nRes, 100*nFuori/nRes);
+                            legend([hQQ(1), hQQ(2), hBand], ...
+                                {'Residui', 'Retta Q1-Q3', sprintf('Banda IC %d%% (puntuale)', pctIC)}, ...
+                                'Location', 'best');
+                        end
+                    else
+                        titoloQQ = 'Q-Q plot residui (banda non applicabile: IQR=0)';
+                    end
+                end
+
                 grid on;
-                title('Q-Q plot dei residui');
+                title(titoloQQ);
                 xlabel('Quantili teorici (Normale)');
                 ylabel('Quantili dei residui');
             else
@@ -211,7 +261,7 @@ for f = 1:numel(fogli)
             titoloSup = { ...
                 sprintf('Foglio: %s  |  %s vs %s', nomeFoglio, nomeY, nomePred), ...
                 sprintf('b₁ = %.3g   |   IC %.0f%% = [%.3g, %.3g]   |   p = %.3g   |   %s', ...
-                    b1, 100*(1-livelloAlpha), ciLow, ciHigh, pVal_b1, char(esito))};
+                    b1, 100*(1 - livelloAlpha), ciLow, ciHigh, pVal_b1, char(esito))};
             title(tl, titoloSup, 'Interpreter', 'none', 'FontWeight', 'bold');
 
             if salvaImmagini
