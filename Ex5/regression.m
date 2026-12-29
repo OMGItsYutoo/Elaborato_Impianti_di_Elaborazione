@@ -237,8 +237,7 @@ for f = 1:numel(fogli)
 
                             nFuori = sum(yOrd < yLow | yOrd > yHigh);
                             pctIC = round(100*(1 - livelloAlpha));
-                            titoloQQ = sprintf('Q-Q plot residui | IC %d%%', ...
-                                pctIC, nFuori, nRes, 100*nFuori/nRes);
+                            titoloQQ = sprintf('Q-Q plot residui');
                             legend([hQQ(1), hQQ(2), hBand], ...
                                 {'Residui', 'Retta Q1-Q3', sprintf('Banda IC %d%% (puntuale)', pctIC)}, ...
                                 'Location', 'best');
