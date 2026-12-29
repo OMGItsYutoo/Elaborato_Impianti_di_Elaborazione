@@ -20,11 +20,11 @@ EXP2,nmail,4667,0,213,4.56,0.99,1,1,"-",Discreta
 EXP2,byte rec,4667,0,4667,100,0,1,1,"-",Continua
 EXP2,byte sent,4667,0,4659,99.83,0,1,1,"-",Continua
 os1,TIME,4907,0,4907,100,0,1,120,"-",Continua
-os1,LIN2_VmSize,4907,0,34,0.69,99.02,1,4,"-",Discreta
-os1,LIN2_VmData,4907,0,34,0.69,99.02,1,4,"-",Discreta
-os1,LIN2_RSS,4907,0,110,2.24,97.59,1,4,"-",Discreta
-os1,LIN2_byte_letti__sec,4907,0,4905,99.96,0.04,1,1,"-",Continua
-os1,LIN2_byte_scritti__sec,4907,0,4902,99.9,0.02,1,1,"-",Continua
+os1,LIN1_VmSize,4907,0,34,0.69,99.02,1,4,"-",Discreta
+os1,LIN1_VmData,4907,0,34,0.69,99.02,1,4,"-",Discreta
+os1,LIN1_RSS,4907,0,110,2.24,97.59,1,4,"-",Discreta
+os1,LIN1_byte_letti__sec,4907,0,4905,99.96,0.04,1,1,"-",Continua
+os1,LIN1_byte_scritti__sec,4907,0,4902,99.9,0.02,1,1,"-",Continua
 os2,TIME,4511,0,4511,100,0,1,120,"-",Continua
 os2,LIN2_VmSize,4511,0,6,0.13,99.67,1,4,"[724876, 735196, 735284, 735288, 736308, 736312]",Discreta
 os2,LIN2_VmData,4511,0,6,0.13,99.67,1,4,"[656500, 666820, 666908, 666912, 667932, 667936]",Discreta
