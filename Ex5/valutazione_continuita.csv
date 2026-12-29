@@ -29,18 +29,12 @@ os1,LIN1_VmData,4907,0,34,0.69,99.02,1,4,"-",Discreta
 os1,LIN1_RSS,4907,0,110,2.24,97.59,1,4,"-",Discreta
 os1,LIN1_byte_letti_I_O,4907,0,4905,99.96,0.04,1,1,"-",Continua
 os1,LIN1_byte_letti_I_O1,4907,0,4902,99.9,0.02,1,1,"-",Continua
-os2,Var1,4484,0,4484,100,0,1,120,"-",Continua
-os2,Var2,4484,0,4,0.09,99.71,1,4,"[735284, 735288, 736308, 736312]",Discreta
-os2,Var3,4484,0,4,0.09,99.71,1,4,"[666908, 666912, 667932, 667936]",Discreta
-os2,Var4,4484,0,94,2.1,97.21,1,4,"-",Discreta
-os2,Var5,4484,0,4483,99.98,0,1,1,"-",Continua
-os2,Var6,4484,0,4484,100,0,1,1,"-",Continua
-os2,Var7,0,4484,0,NaN,NaN,0,NaN,"-",Non numerica / vuota
-os2,Var8,0,4484,0,NaN,NaN,0,NaN,"-",Non numerica / vuota
-os2,Var9,0,4484,0,NaN,NaN,0,NaN,"-",Non numerica / vuota
-os2,Var10,0,4484,0,NaN,NaN,0,NaN,"-",Non numerica / vuota
-os2,Var11,0,4484,0,NaN,NaN,0,NaN,"-",Non numerica / vuota
-os2,Var12,0,4484,0,NaN,NaN,0,NaN,"-",Non numerica / vuota
+os2,TIME,4511,0,4511,100,0,1,120,"-",Continua
+os2,LIN2_VmSize,4511,0,6,0.13,99.67,1,4,"[724876, 735196, 735284, 735288, 736308, 736312]",Discreta
+os2,LIN2_VmData,4511,0,6,0.13,99.67,1,4,"[656500, 666820, 666908, 666912, 667932, 667936]",Discreta
+os2,LIN2_RSS,4511,0,104,2.31,96.98,1,4,"-",Discreta
+os2,LIN2_byte_letti__sec,4511,0,4510,99.98,0,1,1,"-",Continua
+os2,LIN2_byte_scritti__sec,4511,0,4511,100,0,1,1,"-",Continua
 os3,TIME,4539,3,4539,100,0,1,120,"-",Continua
 os3,LIN4_VmSize,4539,3,32,0.71,99.1,1,4,"-",Discreta
 os3,LIN4_VmData,4539,3,32,0.71,99.1,1,4,"-",Discreta
