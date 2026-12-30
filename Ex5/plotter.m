@@ -224,8 +224,7 @@ for f = 1:numel(fogli)
             ylabel('Valore');
         end
 
-        title(t, {['Foglio: ' nomeFoglio ' - Tutte le variabili'], ...
-            'Blu: continua / quasi-continua   |   Arancione: discreta / da verificare'}, ...
+        title(t, {['Foglio: ' nomeFoglio ' - Tutte le variabili']}, ...
             'Interpreter', 'none', 'FontWeight', 'bold');
 
         if salvaImmagini
